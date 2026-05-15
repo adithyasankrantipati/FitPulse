@@ -1,0 +1,67 @@
+/* Dashboard Page — v2: Daily-only view */
+.dashboard-goal { margin-bottom: var(--space-2xl); }
+.goal-progress-card { padding: var(--space-xl); }
+.goal-progress-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--space-xl); }
+.goal-progress-title { font-size: var(--fs-lg); font-weight: 700; margin-bottom: 4px; }
+.goal-progress-subtitle { font-size: var(--fs-sm); color: var(--text-secondary); }
+.goal-countdown { text-align: center; padding: var(--space-md); border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(34,211,238,0.1)); border: 1px solid rgba(168,85,247,0.15); min-width: 80px; }
+.goal-countdown-number { font-size: var(--fs-2xl); font-weight: 800; background: linear-gradient(135deg, var(--accent-running), var(--accent-gym)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.goal-countdown-label { font-size: var(--fs-xs); color: var(--text-tertiary); }
+.goal-bars { display: flex; flex-direction: column; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+.goal-bar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.goal-bar-label { font-size: var(--fs-sm); font-weight: 600; }
+.goal-bar-values { font-size: var(--fs-xs); color: var(--text-secondary); }
+.goal-bar-track { height: 10px; background: rgba(255,255,255,0.04); border-radius: var(--radius-full); position: relative; overflow: hidden; }
+.goal-bar-fill { height: 100%; border-radius: var(--radius-full); transition: width 1s var(--ease-out); }
+.goal-bar-fill--muscle { background: linear-gradient(90deg, var(--accent-running), #06b6d4); }
+.goal-bar-fill--fat { background: linear-gradient(90deg, var(--accent-walking), #10b981); }
+.goal-bar-footer { display: flex; justify-content: space-between; margin-top: 4px; font-size: var(--fs-xs); color: var(--text-tertiary); }
+.goal-timeline { margin-top: var(--space-md); }
+.goal-timeline-bar { height: 4px; background: rgba(255,255,255,0.04); border-radius: var(--radius-full); position: relative; }
+.goal-timeline-fill { height: 100%; border-radius: var(--radius-full); background: linear-gradient(90deg, var(--accent-gym), var(--accent-running)); transition: width 1s var(--ease-out); }
+.goal-timeline-labels { display: flex; justify-content: space-between; margin-top: 6px; font-size: var(--fs-xs); color: var(--text-tertiary); }
+
+/* Daily stats row */
+.daily-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-md); margin-bottom: var(--space-2xl); }
+.daily-stat-card { background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: var(--space-md) var(--space-md); text-align: center; transition: all var(--duration-normal) var(--ease-out); }
+.daily-stat-card:hover { transform: translateY(-2px); border-color: var(--border-glass-hover); }
+.daily-stat-icon { font-size: 22px; margin-bottom: 6px; }
+.daily-stat-value { font-size: var(--fs-xl); font-weight: 700; line-height: 1.1; margin-bottom: 2px; }
+.daily-stat-label { font-size: 10px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Macro rings */
+.macro-rings { display: flex; justify-content: center; gap: var(--space-xl); }
+.macro-ring-item { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); }
+.macro-ring-label { font-size: var(--fs-xs); color: var(--text-secondary); font-weight: 500; }
+
+/* Calorie balance */
+.calorie-balance-card { padding: var(--space-lg); }
+.calorie-balance-bar { display: flex; align-items: center; gap: var(--space-md); margin: var(--space-lg) 0; }
+.cal-bar-section { flex: 1; }
+.cal-bar-label { font-size: var(--fs-xs); color: var(--text-tertiary); margin-bottom: 4px; text-align: center; }
+.cal-bar-value { font-size: var(--fs-lg); font-weight: 700; text-align: center; margin-bottom: 6px; }
+.cal-bar-track { height: 8px; background: rgba(255,255,255,0.04); border-radius: var(--radius-full); overflow: hidden; }
+.cal-bar-fill-in { height: 100%; background: var(--accent-walking); border-radius: var(--radius-full); transition: width 0.8s var(--ease-out); }
+.cal-bar-fill-out { height: 100%; background: var(--accent-nutrition); border-radius: var(--radius-full); transition: width 0.8s var(--ease-out); }
+.cal-bar-vs { font-size: var(--fs-sm); color: var(--text-tertiary); font-weight: 600; }
+.cal-net { text-align: center; margin-top: var(--space-md); }
+.cal-net-value { font-size: var(--fs-xl); font-weight: 700; }
+.cal-net-label { font-size: var(--fs-xs); color: var(--text-tertiary); }
+.cal-net.surplus .cal-net-value { color: var(--accent-walking); }
+.cal-net.deficit .cal-net-value { color: var(--accent-nutrition); }
+
+/* Meals summary */
+.meals-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-sm); }
+.meal-summary-item { padding: var(--space-md); border-radius: var(--radius-md); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); text-align: center; }
+.meal-summary-emoji { font-size: 20px; margin-bottom: 4px; }
+.meal-summary-name { font-size: var(--fs-xs); color: var(--text-tertiary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+.meal-summary-cal { font-size: var(--fs-sm); font-weight: 600; }
+.meal-summary-items { font-size: 10px; color: var(--text-tertiary); margin-top: 2px; }
+
+/* Dashboard sections grid */
+.dashboard-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+.dashboard-section { background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: var(--space-lg); }
+.dashboard-section-title { font-size: var(--fs-base); font-weight: 600; margin-bottom: var(--space-lg); }
+
+@media (max-width: 1024px) { .daily-stats { grid-template-columns: repeat(3, 1fr); } .dashboard-grid-2 { grid-template-columns: 1fr; } .meals-summary { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) { .daily-stats { grid-template-columns: repeat(2, 1fr); } .macro-rings { gap: var(--space-md); } .meals-summary { grid-template-columns: 1fr 1fr; } .goal-progress-header { flex-direction: column; gap: var(--space-md); } }

@@ -1,0 +1,74 @@
+/* Settings Page */
+.settings-section {
+  background: var(--bg-card); backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+  padding: var(--space-xl); margin-bottom: var(--space-lg);
+}
+.settings-section-title { font-size: var(--fs-base); font-weight: 600; margin-bottom: var(--space-lg); display: flex; align-items: center; gap: var(--space-sm); }
+.settings-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-lg); }
+.settings-actions { display: flex; gap: var(--space-sm); margin-top: var(--space-lg); justify-content: flex-end; }
+.settings-radio-group { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+.settings-radio {
+  padding: 8px 16px; border-radius: var(--radius-full); font-size: var(--fs-sm);
+  font-weight: 500; border: 1px solid var(--border-glass); background: transparent;
+  color: var(--text-secondary); cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+.settings-radio:hover { border-color: var(--border-glass-hover); color: var(--text-primary); }
+.settings-radio.active { background: rgba(34, 211, 238, 0.1); border-color: rgba(34, 211, 238, 0.3); color: var(--accent-running); }
+.settings-data-actions { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+.settings-data-btn { flex: 1; min-width: 200px; }
+.danger-zone {
+  background: rgba(239, 68, 68, 0.03); border-color: rgba(239, 68, 68, 0.1);
+}
+.danger-zone .settings-section-title { color: var(--accent-danger); }
+.edamam-key-section { margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--border-glass); }
+.edamam-info { font-size: var(--fs-xs); color: var(--text-tertiary); margin-top: var(--space-sm); line-height: 1.6; }
+.edamam-info a { color: var(--accent-running); text-decoration: underline; }
+
+/* Running Page */
+.upload-zone {
+  background: var(--bg-card); backdrop-filter: blur(20px);
+  border: 2px dashed var(--border-glass); border-radius: var(--radius-lg);
+  padding: var(--space-3xl); text-align: center; margin-bottom: var(--space-2xl);
+  transition: all var(--duration-normal) var(--ease-out); cursor: pointer;
+}
+.upload-zone:hover, .upload-zone.dragover {
+  border-color: var(--accent-running); background: rgba(34, 211, 238, 0.03);
+}
+.upload-zone-icon { font-size: 48px; margin-bottom: var(--space-md); opacity: 0.5; }
+.upload-zone-title { font-size: var(--fs-lg); font-weight: 600; margin-bottom: var(--space-sm); }
+.upload-zone-text { font-size: var(--fs-sm); color: var(--text-tertiary); max-width: 400px; margin: 0 auto; line-height: 1.7; }
+.import-summary {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); margin-bottom: var(--space-2xl);
+}
+.import-stat {
+  background: var(--bg-card); backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+  padding: var(--space-lg); text-align: center;
+}
+.import-stat-value { font-size: var(--fs-xl); font-weight: 700; color: var(--accent-running); }
+.import-stat-label { font-size: var(--fs-xs); color: var(--text-tertiary); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.run-history {
+  background: var(--bg-card); backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+  padding: var(--space-lg); margin-bottom: var(--space-2xl);
+}
+.run-charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+.personal-records {
+  background: var(--bg-card); backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+.pr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.pr-card {
+  padding: var(--space-md); border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04);
+  text-align: center;
+}
+.pr-card-icon { font-size: 24px; margin-bottom: var(--space-sm); }
+.pr-card-value { font-size: var(--fs-lg); font-weight: 700; color: var(--accent-running); }
+.pr-card-label { font-size: var(--fs-xs); color: var(--text-tertiary); margin-top: 4px; }
+
+@media (max-width: 1024px) { .import-summary, .pr-grid { grid-template-columns: repeat(2, 1fr); } .run-charts { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .settings-form { grid-template-columns: 1fr; } .import-summary { grid-template-columns: 1fr; } .pr-grid { grid-template-columns: 1fr; } }

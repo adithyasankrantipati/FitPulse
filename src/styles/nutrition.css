@@ -1,0 +1,71 @@
+/* Nutrition Page */
+.nutrition-summary {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); margin-bottom: var(--space-2xl);
+}
+.nutrition-card {
+  background: var(--bg-card); backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: var(--space-lg);
+}
+.nutrition-card-title { font-size: var(--fs-sm); color: var(--text-secondary); font-weight: 500; margin-bottom: var(--space-sm); }
+.nutrition-card-value { font-size: var(--fs-2xl); font-weight: 700; margin-bottom: 2px; }
+.nutrition-card-sub { font-size: var(--fs-xs); color: var(--text-tertiary); }
+.calorie-color { color: var(--accent-nutrition); }
+.protein-color { color: var(--accent-running); }
+.macro-section {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-2xl);
+}
+.macro-chart-card {
+  background: var(--bg-card); backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: var(--space-lg);
+}
+.macro-chart-container { position: relative; height: 240px; display: flex; align-items: center; justify-content: center; }
+.macro-list { display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-lg); }
+.macro-item { display: flex; align-items: center; justify-content: space-between; }
+.macro-item-left { display: flex; align-items: center; gap: var(--space-sm); }
+.macro-dot { width: 10px; height: 10px; border-radius: 50%; }
+.macro-name { font-size: var(--fs-sm); color: var(--text-secondary); }
+.macro-value { font-size: var(--fs-sm); font-weight: 600; }
+.food-search-section {
+  background: var(--bg-card); backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+.food-search-bar { display: flex; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+.food-search-input { flex: 1; }
+.food-results { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+.food-card {
+  background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04);
+  border-radius: var(--radius-md); padding: var(--space-md);
+  transition: all var(--duration-fast) var(--ease-out); cursor: pointer;
+}
+.food-card:hover { background: rgba(255,255,255,0.04); border-color: var(--border-glass-hover); transform: translateY(-1px); }
+.food-card-name { font-size: var(--fs-sm); font-weight: 600; margin-bottom: 4px; }
+.food-card-serving { font-size: var(--fs-xs); color: var(--text-tertiary); margin-bottom: var(--space-sm); }
+.food-card-macros { display: flex; gap: var(--space-md); }
+.food-macro { font-size: var(--fs-xs); color: var(--text-secondary); }
+.food-macro span { font-weight: 600; }
+.food-macro.protein span { color: var(--accent-running); }
+.food-macro.carbs span { color: var(--accent-walking); }
+.food-macro.fat span { color: var(--accent-nutrition); }
+.food-macro.cal span { color: var(--accent-gym); }
+.food-suggestions {
+  background: var(--bg-card); backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: var(--space-lg);
+}
+.suggestion-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+.suggestion-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-md); border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.03);
+}
+.suggestion-info { display: flex; align-items: center; gap: var(--space-md); }
+.suggestion-emoji { font-size: 24px; }
+.suggestion-name { font-size: var(--fs-sm); font-weight: 500; }
+.suggestion-detail { font-size: var(--fs-xs); color: var(--text-tertiary); }
+.suggestion-protein { font-size: var(--fs-sm); font-weight: 600; color: var(--accent-running); }
+.food-search-loading { text-align: center; padding: var(--space-xl); color: var(--text-tertiary); font-size: var(--fs-sm); }
+.food-search-error { text-align: center; padding: var(--space-xl); color: var(--accent-danger); font-size: var(--fs-sm); }
+.edamam-badge { font-size: var(--fs-xs); color: var(--text-tertiary); text-align: center; margin-top: var(--space-md); }
+.edamam-badge a { color: var(--accent-running); text-decoration: underline; }
+
+@media (max-width: 1024px) { .nutrition-summary { grid-template-columns: 1fr; } .macro-section { grid-template-columns: 1fr; } .food-results { grid-template-columns: 1fr; } }
